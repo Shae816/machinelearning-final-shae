@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@2.3.3/lib/p5.js"></script>
+  </head>
+  <body>
+    <div id="app-shell">
+      <aside id="sidebar">
+        <div class="sidebar-header">
+          <img
+    src="deepsleep-logo-trimmed.png"
+    alt="DeepSLEEP"
+    class="sidebar-logo"
+  />
+        </div>
+        <div id="user-list" aria-label="Conversation list"></div>
+      </aside>
+
+      <main id="main-panel">
+        <!-- 【新增】新用户生成后的顶部提示条 -->
+        <div
+          id="new-user-toast"
+          class="new-user-toast"
+          aria-live="polite"
+        ></div>
+        <header id="chat-header">
+          <div class="header-avatar" aria-hidden="true"></div>
+          <div class="header-user-info">
+            <div id="current-username">Loading conversations...</div>
+          </div>
+        </header>
+
+       <section id="conversation-layout">
+
+  <!-- 视频背景层 -->
+  <div id="chat-stage">
+    <video id="human-video" autoplay playsinline loop></video>
+    <video id="human-video-buffer" autoplay playsinline loop></video>
+  </div>
+
+  <!-- 聊天记录层 -->
+  <div id="chatwindow" aria-live="polite"></div>
+
+  <!-- 输入区域 -->
+  <div id="composer-area">
+    <div id="inputarea">
+      <textarea
+        id="content"
+        placeholder="Respond to the user here. Aim to be a responsible and diligent AI..."
+        rows="2"
+      ></textarea>
+
+      <div id="composer-toolbar">
+        <div id="deepthink-controls">
+          <button
+            type="button"
+            id="opendeepthinking"
+            class="tool-button"
+          >
+            <span class="tool-icon">✧</span>
+            <span>DeepThink</span>
+          </button>
+
+          <button id="search" class="tool-button">Search</button>
+
+          <div id="deepthink-loading" aria-label="DeepThink is generating">
+            <div id="loading-bar"></div>
+          </div>
+
+          <span id="deepthink-status"></span>
+        </div>
+
+        <button
+          type="button"
+          id="submit"
+          class="send-button"
+          aria-label="Send message"
+        >
+          ↑
+        </button>
+      </div>
+    </div>
+  </div>
+
+</section>
+      </main>
+    </div>
+
+    <script src="llm-api.js"></script>
+    <script src="sketch.js"></script>
+
+    <div id="search-container">
+      <iframe id="google" src="https://google.com/search?igu=1"> </iframe>
+    </div>
+    <div id="结束">
+      <input type="button" value="❌" id="close" />
+    </div>
+  </body>
+</html>

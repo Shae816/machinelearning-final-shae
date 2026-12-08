@@ -1,0 +1,802 @@
+:root {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: #252932;
+  background: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body { background: #fff; }
+
+#app-shell {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  min-height: 0;
+  background: #fff;
+}
+
+/* 左侧用户列表 */
+#sidebar {
+  display: flex;
+  flex: 0 0 360px;
+  flex-direction: column;
+  min-width: 250px;
+  height: 100%;
+  background: #f7f8fa;
+  border-right: 1px solid #e8e9ed;
+}
+
+.sidebar-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 14px 22px;
+  min-height: 100px;
+  border-bottom: 1px solid #eceef1;
+}
+
+.sidebar-logo {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.sidebar-title {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.35px;
+}
+
+.sidebar-subtitle {
+  margin-top: 5px;
+  color: #9298a3;
+  font-size: 12px;
+}
+
+#user-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 10px 10px 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.user-list-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 10px;
+  margin: 2px 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.user-list-item:hover { background: #eceff3; }
+.user-list-item.active { background: #e9edf4; }
+
+.avatar-wrap {
+  position: relative;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+}
+
+.user-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+
+  border: 1.5px solid #8652d0;
+  border-radius: 50%;
+
+  background: rgba(237, 224, 255, 0.75);
+  color: #8652d0;
+
+  font-size: 18px;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+
+.unread-dot {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid #f7f8fa;
+  border-radius: 50%;
+  background: #8652d0;
+}
+
+.user-list-item.active .unread-dot { border-color: #e9edf4; }
+
+.user-list-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.user-list-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.user-list-name {
+  overflow: hidden;
+  font-size: 19px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-list-time {
+  flex: 0 0 auto;
+  color: #9a9faa;
+  font-size: 10px;
+}
+
+.user-list-preview {
+  overflow: hidden;
+  color: #858b96;
+  font-size: 17px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 右侧聊天区域 */
+#main-panel {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  background: #fff;
+}
+
+#chat-header {
+  display: flex;
+  flex: 0 0 76px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 38px;
+  border-bottom: 1px solid #f0f1f3;
+}
+
+.header-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+
+  border: 1.5px solid #8652d0;
+  border-radius: 50%;
+
+  background: rgba(237, 224, 255, 0.75);
+  color: #8652d0;
+
+  font-size: 16px;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+
+.header-user-info { min-width: 0; }
+#current-username { font-size: 19px; font-weight: 650; }
+#current-user-subtitle { margin-top: 3px; color: #969ba5; font-size: 11px; }
+
+#conversation-layout {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+#chatwindow {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+
+  width: 100%;
+  max-width: 1000px;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 30px 38px 210px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #d9dce2 transparent;
+
+  background: transparent;
+}
+/* 视频背景区域，同时作为聊天框的 Flex 容器 */
+#chat-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 虚拟人物视频 */
+#human-video {
+position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0.8;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 公共文字排版 */
+.left-message, .right-message {
+  font-size: 20px;
+  line-height: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 左侧：虚拟人类用户的消息（保留气泡框） */
+.left-message {
+  align-self: flex-start;
+  max-width: min(78%, 720px);
+  padding: 12px 16px;
+  border-radius: 17px;
+  border-top-left-radius: 6px;
+
+  color: #30343b;
+
+  background: rgba(237, 224, 255, 0.38);
+  border: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+
+
+.typing-dot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typingBounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+
+  30% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+/* 右侧(现改为大模型回复风格)：去掉气泡框，直接像正文一样铺开在中间 */
+.right-message {
+  align-self: flex-start;
+  width: 100%;               /* 撑满聊天窗口宽度，不再在右侧留白 */
+  padding: 4px 2px 12px 2px;
+  background: transparent;
+  border-radius: 0;
+  color: #1f2329;
+}
+
+.ai-status-message {
+  align-self: flex-start;
+  margin: -5px 10px 0 0;
+  color: #8652d0;
+  font-size: 15px;
+  animation: statusFade 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes statusFade { from { opacity: .8; } to { opacity: 1; } }
+
+/* Thought 折叠区域 */
+.thought-panel {
+  align-self: flex-start;
+  width: 100%;               /* 撑满聊天窗口宽度 */
+  margin: -5px 0 0 2px;
+  color: #646b76;
+}
+
+
+
+.thought-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: #686f7a;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.thought-toggle:hover { color: #8652d0; }
+.thought-symbol { color: #8652d0; font-size: 16px; }
+.thought-chevron { color: #9298a3; font-size: 11px; }
+
+.thought-content {
+  margin: 8px 0 2px 8px;
+  padding: 2px 0 2px 16px;
+  border-left: 2px solid #e5e8ee;
+  color: #747b86;
+  font-size: 18px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.thought-content.collapsed { display: none; }
+
+/* 输入区域固定在聊天窗口底部 */
+#composer-area {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  display: flex;
+  justify-content: center;
+
+  padding: 18px 38px 12px;
+
+  /* 不再遮挡视频背景 */
+  background: transparent;
+}
+
+#inputarea {
+  width: 100%;
+  max-width: 1000px;
+  padding: 13px 14px 10px;
+
+  border: 1px solid rgba(225, 228, 233, 0.65);
+  border-radius: 19px;
+
+  /* 乳白色半透明 */
+  background: rgba(241, 242, 244, 0.65);
+
+  /* 轻微磨砂玻璃效果 */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow: 0 3px 12px rgba(25, 35, 50, 0.06);
+}
+
+#content {
+  display: block;
+  width: 100%;
+
+  height: 48px;
+  min-height: 48px;
+  max-height: 220px;
+
+  resize: none;
+  overflow-y: hidden;
+
+  border: 0;
+  outline: 0;
+  background: transparent;
+
+  color: #252932;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.55;
+
+  padding: 4px 2px;
+  box-sizing: border-box;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+#inputarea {
+  transition: height 0.15s ease;
+}
+
+#content::placeholder { color: #a4aab4; }
+
+#composer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+#deepthink-controls {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.tool-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid #e1e4e9;
+  border-radius: 18px;
+  background: #fff;
+  color: #343942;
+  font-size: 18px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.tool-button:hover { background: #f7f8fa; }
+.tool-icon { color: #8652d0; font-size: 15px; }
+
+#deepthink-loading {
+  display: none;
+  width: 105px;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e5e8ee;
+}
+
+#loading-bar {
+  width: 35%;
+  height: 100%;
+  border-radius: 10px;
+  background: #8652d0;
+  animation: loadingMove 1.2s ease-in-out infinite;
+}
+
+@keyframes loadingMove {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(290%); }
+}
+
+#deepthink-status { color: #9298a3; font-size: 11px; }
+
+.send-button {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: #8652d0;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.send-button:hover { background: #8652d0; }
+
+.composer-footnote {
+  width: min(920px, 100%);
+  margin-top: 8px;
+  color: #a0a5ae;
+  font-size: 10px;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  #sidebar { flex-basis: 76px; min-width: 76px; }
+  .sidebar-header { padding: 20px 8px 14px; text-align: center; }
+  .sidebar-title { font-size: 12px; }
+  .sidebar-subtitle, .user-list-copy { display: none; }
+  #user-list { padding: 10px 8px; }
+  .user-list-item { justify-content: center; padding: 10px 4px; }
+  #chat-header { padding: 0 18px; }
+  #chatwindow { width: calc(100% - 36px); margin-left: 18px; }
+  #composer-area { padding-right: 18px; padding-left: 18px; }
+  .left-message, .right-message { max-width: 88%; }
+}
+
+#search.active {
+  background: #173B75;
+  color: white;
+  border-color: #173B75;
+}
+
+/* 搜索框外层容器：负责浅色边框、圆角、阴影以及整体显示/隐藏 */
+#search-container {
+  position: absolute;
+  top: 20px;
+  left: 800px;
+  width: 500px;
+  height: 600px;
+  overflow: hidden;
+  z-index: 5;
+
+  /* 浅色边框 + 柔和阴影，区分于聊天背景 */
+  border: 1px solid #dcdfe6;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  background: #fff;
+
+  /* 默认隐藏，且不挡住底下的聊天点击 */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+/* Google 页面本身 */
+#google {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 520px;
+  height: 620px;
+  border: none;
+}
+
+/* 关闭按钮容器：z-index 设得比 #search-container 高，就能覆盖在上面 */
+#结束 {
+  position: absolute;
+  top: 10px;
+  left: 1265px;
+  z-index: 10;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+#close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 14px;
+  background: #ffffff;
+  border: 1px solid #e1e4e9;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+#close:hover {
+  background: #f5f6f8;
+  transform: scale(1.05);
+}
+
+/* 1. 让提示条相对于右侧聊天面板居中定位 */
+#main-panel {
+  position: relative;
+}
+
+/* 2. 顶部“新用户加入”浮动提示条 */
+.new-user-toast {
+  position: absolute;
+  top: 86px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  z-index: 20;
+  padding: 8px 16px;
+  border: 1px solid #d5e2fc;
+  border-radius: 999px;
+  background: #f3f7ff;
+  color: #8652d0;
+  font-size: 13px;
+  font-weight: 550;
+  box-shadow: 0 4px 12px rgba(47, 91, 183, 0.1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.new-user-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 3. 左侧栏新用户小徽章 */
+.new-user-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: #fff;
+  color: #8652d0;
+  font-size: 10px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+/* 4. 聊天框暂删期间的居中等待提示与输入框锁定 */
+.matching-state {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 300px;
+  color: #8a909b;
+  text-align: center;
+}
+.matching-spinner {
+  width: 26px;
+  height: 26px;
+  border: 2.5px solid #e4e7ed;
+  border-top-color: #8652d0;
+  border-radius: 50%;
+  animation: matchSpin 0.9s linear infinite;
+}
+@keyframes matchSpin {
+  to { transform: rotate(360deg); }
+}
+.matching-title { font-size: 16px; font-weight: 600; color: #4b5260; }
+.matching-desc { font-size: 13px; color: #969ba5; }
+
+#inputarea.disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+
+
+/* =================================
+   紫色悬停提示框 Tooltip
+================================= */
+
+#opendeepthinking,
+#search {
+  position: relative;
+  overflow: visible;
+}
+
+/* 提示框 */
+#opendeepthinking::after,
+#search::after {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  transform: translateX(-50%) translateY(5px);
+
+  width: max-content;
+  max-width: 220px;
+  padding: 9px 13px;
+
+  border: 1px solid rgba(134, 82, 208, 0.25);
+
+  background: rgba(237, 224, 255, 0.92);
+  color: #7541B8;
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  white-space: normal;
+
+  box-shadow: 0 4px 14px rgba(134, 82, 208, 0.12);
+  backdrop-filter: blur(8px);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 100;
+}
+
+/* DeepThink 的提示 */
+#opendeepthinking::after {
+  content: "Request the superior model to produce an answer aligned with the user's preference.";
+}
+
+/* Search 的提示 */
+#search::after {
+  content: "Search the web for additional information";
+}
+
+/* 鼠标悬停时显示 */
+#opendeepthinking:hover::after,
+#search:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 视频双缓冲：两个视频始终占据同一个位置 */
+/* 视频双缓冲：两个视频使用完全相同的显示样式 */
+#human-video,
+#human-video-buffer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0.8 ;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 确保聊天内容始终显示在视频上方 */
+#chatwindow {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+
+  width: 100%;
+  max-width: 1000px;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 30px 38px 210px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #d9dce2 transparent;
+  background: transparent;
+}
+
+/* 确保输入区域始终显示在视频上方 */
+#composer-area {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  display: flex;
+  justify-content: center;
+  padding: 18px 38px 12px;
+  background: transparent;
+}
