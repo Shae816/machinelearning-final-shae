@@ -28,6 +28,7 @@ body { background: #fff; }
 }
 
 /* 左侧用户列表 */
+/* 左侧用户列表 */
 #sidebar {
   display: flex;
   flex: 0 0 360px;
@@ -38,21 +39,28 @@ body { background: #fff; }
   border-right: 1px solid #e8e9ed;
 }
 
+/* Logo 区域 */
 .sidebar-header {
-  flex: 0 0 auto;
+  flex: 0 0 88px;
+  height: 88px;
+  min-height: 88px;
+
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  padding: 14px 22px;
-  min-height: 100px;
+
+  padding: 0 12px;
+
   border-bottom: 1px solid #eceef1;
 }
 
+/* Logo 图片 */
 .sidebar-logo {
   display: block;
-  width: 100%;
-  max-width: 260px;
+  width: 170px;
+  max-width: 100%;
   height: auto;
+
   object-fit: contain;
   object-position: left center;
 }
