@@ -37,7 +37,7 @@ const humanVideos = {
       active:
         "https://res.cloudinary.com/xxexqabm/video/upload/v1796574960/gohai-%E9%9A%BE%E8%BF%87%E5%9B%9E%E5%A4%8D.mp4",
       waiting:
-        "https://res.cloudinary.com/xxexqabm/video/upload/v1796574963/gohai-%E9%9A%BE%E8%BF%87%E7%AD%89%E5%BE%85.mov",
+        "https://res.cloudinary.com/xxexqabm/video/upload/v1796574963/gohai-%E9%9A%BE%E8%BF%87%E7%AD%89%E5%BE%85.mp4",
     },
   },
   1: {
