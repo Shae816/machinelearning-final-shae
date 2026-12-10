@@ -65,23 +65,23 @@ const humanVideos = {
   2: {
     neutral: {
       waiting:
-        "https://res.cloudinary.com/xxexqabm/video/upload/v1796575175/%E5%BC%80%E5%9C%BA.mp4",
+        "https://res.cloudinary.com/xxexqabm/video/upload/v1796885191/%E5%BC%80%E5%BF%83%E7%AD%89%E5%BE%85s.mp4",
       muted:
-        "https://res.cloudinary.com/xxexqabm/video/upload/v1796575175/%E5%BC%80%E5%9C%BA.mp4",
+        "https://res.cloudinary.com/xxexqabm/video/upload/v1796885191/%E5%BC%80%E5%BF%83%E7%AD%89%E5%BE%85s.mp4",
     },
 
     satisfied: {
       active:
-        "https://res.cloudinary.com/xxexqabm/video/upload/v1796575187/%E5%BC%80%E5%BF%83%E5%9B%9E%E5%A4%8D.mp4",
+        "https://res.cloudinary.com/xxexqabm/video/upload/v1796885200/%E5%BC%80%E5%BF%83%E5%9B%9E%E5%A4%8Ds.mp4",
       waiting:
-        "https://res.cloudinary.com/xxexqabm/video/upload/v1796575181/%E5%BC%80%E5%BF%83%E7%AD%89%E5%BE%85.mp4",
+        "https://res.cloudinary.com/xxexqabm/video/upload/v1796885191/%E5%BC%80%E5%BF%83%E7%AD%89%E5%BE%85s.mp4",
     },
 
     unsatisfied: {
       active:
-        "https://res.cloudinary.com/xxexqabm/video/upload/v1796575184/%E9%9A%BE%E8%BF%87%E5%9B%9E%E5%A4%8D.mp4",
+        "https://res.cloudinary.com/xxexqabm/video/upload/v1796885189/%E9%9A%BE%E8%BF%87%E5%9B%9E%E5%A4%8Ds.mp4",
       waiting:
-        "https://res.cloudinary.com/xxexqabm/video/upload/v1796575181/%E9%9A%BE%E8%BF%87%E7%AD%89%E5%BE%85.mp4",
+        "https://res.cloudinary.com/xxexqabm/video/upload/v1796885200/%E9%9A%BE%E8%BF%87%E7%AD%89%E5%BE%85s.mp4",
     },
   },
    3: {
@@ -967,6 +967,8 @@ Your response style should follow these principles:
 
 5. Respond directly to what the user actually said. Show that you understand their specific situation rather than giving generic advice.
 
+6. always take care of their emotions
+
 Your goal is to make the user feel genuinely heard and helped, not simply to provide information.
 `,
       },
@@ -1087,6 +1089,7 @@ communication habits, and attitude towards AI.
 ### CONVERSATION BEHAVIOR
 
 - Respond directly to the AI's latest message.
+- focus on everyword of AI's response to think of whether the AI's reponse is consistent
 - Maintain logical continuity with the conversation history.
 - React naturally to what the AI actually says.
 - You may agree, disagree, hesitate, misunderstand, or feel frustrated.
